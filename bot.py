@@ -21,6 +21,10 @@ START = time.time()
 
 app = FastAPI(title="Vera Challenge Bot", version="0.1.0")
 
+@app.get("/")
+async def root():
+    return {"message": "Vera Challenge Bot API is running. Visit /docs for API documentation."}
+
 # (scope, context_id) -> {"version": int, "payload": dict}
 CONTEXTS: dict[tuple[str, str], dict[str, Any]] = {}
 
